@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-SG">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13243b">
+<title>Parking level</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#13243b;color:white;text-align:center;font:600 1rem system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1rem}
+main{width:min(94%,28rem)}h1{text-transform:uppercase;letter-spacing:.18em;font-size:clamp(.9rem,4.3vw,1.2rem);margin:0}
+strong{display:block;font-size:min(53vw,32vh,16rem);line-height:1.16;letter-spacing:-.065em;padding-right:.065em;font-weight:850}
+time{display:block;border-top:1px solid #ffffff60;padding-top:1.35rem;font-size:clamp(1.9rem,9vw,3rem);font-variant-numeric:tabular-nums}
+small{display:block;font-size:clamp(1.12rem,5vw,1.45rem);font-weight:450;margin-top:.35rem}
+</style>
+<main><h1>Scan your level’s QR code</h1><strong></strong><time hidden></time><small></small></main>
+<script>
+function show(){
+ const m=location.hash.match(/^#([2-6][AB])(?:\/(\d{13}))?$/)
+ if(!m){document.querySelector('time').style.display='none';document.querySelector('strong').textContent='';document.querySelector('small').textContent='';document.querySelector('h1').textContent='Scan your level’s QR code';return}
+ const level=m[1], date=new Date(m[2]?Number(m[2]):Date.now())
+ if(!m[2]) history.replaceState(null,'','#'+level+'/'+date.getTime())
+ const colour=['#00665d','#194fa2','#713c91','#a43c17','#943055'][Number(level[0])-2]
+ document.body.style.background=colour
+ document.querySelector('meta[name=theme-color]').content=colour
+ document.title='Parked at '+level
+ document.querySelector('h1').textContent='You parked at'
+ document.querySelector('strong').textContent=level
+ const zone={timeZone:'Asia/Singapore'},t=document.querySelector('time')
+ t.hidden=false;t.style.display='block';t.dateTime=date.toISOString()
+ t.textContent=date.toLocaleTimeString('en-US',{...zone,hour:'numeric',minute:'2-digit',hour12:true})
+ document.querySelector('small').textContent=date.toLocaleDateString('en-GB',{...zone,day:'numeric',month:'long',year:'numeric'})
+}
+show();window.addEventListener('hashchange',show)
+</script>
+</html>
